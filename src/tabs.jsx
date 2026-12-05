@@ -1,21 +1,10 @@
 import {
   bodyText, bodyText2, bodyText3, bodyText4, bodyText6, bodyTextSup, bodyTextSup2,
-  header, smallHr, list1, list2, list3, olist,
+  header, headerTall, list1, list2, list3, olist,
   listContainer, listColumn, divider,
   section1, section2, section3, section4, section5, section6, section7, section8, section9,
-  charizardLayout, gengarLayout,
+  charizardLayout, gengarLayout, textPanel, panelHeading,
 } from "./classes";
-
-// One row of card pictures. Each card is [file name, alt text].
-function CardRow({ cards }) {
-  return (
-    <div className={listContainer}>
-      {cards.map(([file, alt]) => (
-        <img key={file} src={`/images/Cards/General Cards/${file}.png`} alt={alt} className={`${header} w-1/5`} />
-      ))}
-    </div>
-  );
-}
 
 // ---------------------------------------------------------------------------
 // Each tab is its own small component so App.jsx and main.jsx stay short.
@@ -25,7 +14,7 @@ function Overview() {
   return (
     <>
       <section className={section1}>
-        <img src="/images/game_overview.png" alt="game overview" className={`${header} w-[60%]`} />
+        <img src="/images/gameOverview.png" alt="game overview" className={header} />
         <p className={bodyText}>
           Pokémon Arena! is a head-to-head battle game inspired by games like Dice Throne.<br />
           Players select a Pokémon and use attacks, defenses, and strategy to reduce their opponent’s HP to 0.<br />
@@ -49,7 +38,11 @@ function Overview() {
 function Mechanics() {
   return (
     <>
-      <img src="/images/core_mechanics.png" alt="core mechanics" className={`${header} w-[38%]`} />
+      <img src="/images/coreMechanics.png" alt="core mechanics" className={header} />
+
+      <OverviewPanel>
+        Before the battle begins, each player picks a Pokémon and gets its character mat. Your Pokémon decides your typing, your passive ability, and the moves in your deck.
+      </OverviewPanel>
 
       <section className={section3}>
         <div className={listContainer}>
@@ -88,7 +81,11 @@ function Mechanics() {
 function Values() {
   return (
     <>
-      <img src="/images/starting_values.png" alt="starting values" className={`${header} w-[36%]`} />
+      <img src="/images/startingValues.png" alt="starting values" className={header} />
+
+      <OverviewPanel>
+        Every player starts the battle on equal footing. These are the HP, resources, and cards each player begins the game with.
+      </OverviewPanel>
 
       <section className={charizardLayout}>
         <img src="/images/charizard_background2.webp" alt="charizard" className="w-1/2 max-[850px]:w-full" />
@@ -126,7 +123,11 @@ function Values() {
 function Decks() {
   return (
     <>
-      <img src="/images/decks_and_cards.png" alt="decks and cards" className={`${header} w-[40%]`} />
+      <img src="/images/decksAndCards.png" alt="decks and cards" className={header} />
+
+      <OverviewPanel>
+        Each Pokémon has its own 60-card deck of attack moves, defense moves, and items. These cards are how you build your Pokémon’s moveset over the course of the battle.
+      </OverviewPanel>
 
       <section className={gengarLayout}>
         <div className={`${section5} w-2/5 text-left max-[850px]:w-full`}>
@@ -195,7 +196,11 @@ function Decks() {
 function EnergyPoints() {
   return (
     <>
-      <img src="/images/EP.png" alt="EP and AP" className={`${header} w-[45%]`} />
+      <img src="/images/energy&AbilityPoints.png" alt="energy and ability points" className={headerTall} />
+
+      <OverviewPanel>
+        Energy Points (EP) and Ability Points (AP) are the two resources that power everything you do. EP is mostly spent on setting up your mat, while AP is mostly spent on attacking and defending. Leveling up costs both.
+      </OverviewPanel>
 
       <section className={section7}>
         <div className={listContainer}>
@@ -268,7 +273,11 @@ function EnergyPoints() {
 function Turns() {
   return (
     <>
-      <img src="/images/turn_structure.png" alt="turn structure" className={`${header} w-[40%]`} />
+      <img src="/images/turnStructure.png" alt="turn structure" className={header} />
+
+      <OverviewPanel>
+        Players take turns going through a set order of phases. Each turn you gain resources, set up your moves, and then attack your opponent.
+      </OverviewPanel>
 
       <section className={section9}>
         <div className={listContainer}>
@@ -321,162 +330,159 @@ function Turns() {
 function Mats() {
   return (
     <>
-      <img src="/images/mats.png" alt="pokemon mats" className={`${header} w-[37%]`} />
-      <img src="/images/Charizard.png" alt="Charizard mat" className={`${header} w-1/2`} />
-      <img src="/images/Pikachu.png" alt="Pikachu mat" className={`${header} w-1/2`} />
-      <img src="/images/Gengar.png" alt="Gengar mat" className={`${header} w-1/2`} />
+      <img src="/images/pokemonMats.png" alt="pokemon mats" className={header} />
+
+      <OverviewPanel>
+        Each Pokémon’s mat shows its passive ability, description, type, and innate attack, along with slots for 4 attack moves and 2 defense moves.
+      </OverviewPanel>
+      <div className="grid grid-cols-2 gap-5 w-full max-w-[1200px] mx-auto my-5 max-[850px]:grid-cols-1 max-[850px]:gap-3">
+        {["charizard", "pikachu", "gengar", "umbreon"].map((name) => (
+          <img
+            key={name}
+            src={`/images/${name}sMat.png`}
+            alt={`${name[0].toUpperCase() + name.slice(1)} mat`}
+            className="w-full border-[3px] border-black rounded-[15px]"
+          />
+        ))}
+      </div>
     </>
+  );
+}
+
+// A bordered text box like the other tabs' sections.
+// Pass image="/images/your_picture.jpg" to give it a darkened background picture.
+function TextPanel({ image, children }) {
+  const style = image
+    ? { backgroundImage: `linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),url("${image}")` }
+    : undefined;
+  return (
+    <section className={textPanel} style={style}>
+      {children}
+    </section>
+  );
+}
+
+// The "Overview" box that starts each section.
+function OverviewPanel({ image, children }) {
+  return (
+    <TextPanel image={image}>
+      <p className={panelHeading}>Overview</p>
+      <p className={`${bodyText4} text-center`}>{children}</p>
+    </TextPanel>
+  );
+}
+
+// Two columns side by side with a black line between them (stacks on small screens).
+function TwoColumns({ left, right }) {
+  return (
+    <div className={listContainer}>
+      <div className={`${listColumn} flex-1`}>{left}</div>
+      <div className={divider}></div>
+      <div className={`${listColumn} flex-1`}>{right}</div>
+    </div>
+  );
+}
+
+// A simple bullet list. Items can be text or more JSX.
+function Bullets({ items, ordered = false }) {
+  const List = ordered ? "ol" : "ul";
+  return (
+    <List className={ordered ? olist : list3}>
+      {items.map((item, i) => (
+        <li key={i} className={bodyText4}>
+          {item}
+        </li>
+      ))}
+    </List>
   );
 }
 
 function Stats() {
   return (
     <>
-      <img src="/images/stats.png" alt="stats" className={`${header} w-[17%]`} />
+      <img src="/images/stats.png" alt="stats" className={header} />
 
-      <section>
-        Overview
-        Stats represent how your Pokémon enhances or resists attacks beyond the base power of moves.
-        There are four stats:
-        Attack (Atk)
-        Special Attack (Sp Atk)
-        Defense (Def)
-        Special Defense (Sp Def)
-        Each stat ranges from 0 to 6.
+      <TextPanel>
+        <p className={panelHeading}>Overview</p>
+        <p className={`${bodyText4} text-center`}>
+          Stats represent how your Pokémon enhances or resists attacks beyond the base power of moves.
+          Each stat ranges from 0 to 6.
+        </p>
+        <TwoColumns
+          left={
+            <>
+              <p className={bodyTextSup2}>Offensive Stats</p>
+              <Bullets items={["Attack (Atk)", "Special Attack (Sp Atk)"]} />
+            </>
+          }
+          right={
+            <>
+              <p className={bodyTextSup2}>Defensive Stats</p>
+              <Bullets items={["Defense (Def)", "Special Defense (Sp Def)"]} />
+            </>
+          }
+        />
+      </TextPanel>
 
-        Stat Thresholds
-        Stats do not directly add or subtract damage per point. Instead, they provide bonuses at specific
-        thresholds:
-        Attack / Special Attack
-        0–1 → +0 damage
-        2–3 → +1 damage
-        4–5 → +2 damage
-        6 → +3 damage (maximum)
-        Defense / Special Defense
-        0–1 → -0 damage
-        2–3 → -1 damage
-        4–5 → -2 damage
-        6 → -3 damage (maximum)
+      <TextPanel>
+        <p className={panelHeading}>Stat Thresholds</p>
+        <p className={`${bodyText4} text-center`}>
+          Stats do not directly add or subtract damage per point. Instead, they provide bonuses at specific thresholds:
+        </p>
+        <TwoColumns
+          left={
+            <>
+              <p className={bodyTextSup2}>Attack / Special Attack</p>
+              <Bullets items={["0–1 → +0 damage", "2–3 → +1 damage", "4–5 → +2 damage", "6 → +3 damage (maximum)"]} />
+            </>
+          }
+          right={
+            <>
+              <p className={bodyTextSup2}>Defense / Special Defense</p>
+              <Bullets items={["0–1 → -0 damage", "2–3 → -1 damage", "4–5 → -2 damage", "6 → -3 damage (maximum)"]} />
+            </>
+          }
+        />
+      </TextPanel>
 
-        How Stats Work
-        Attack (Atk) increases bonus damage for Attack-type moves
-        Special Attack (Sp Atk) increases bonus damage for Special Attack-type moves
-        Defense (Def) reduces bonus damage from Attack-type moves
-        Special Defense (Sp Def) reduces bonus damage from Special Attack-type moves
-        Stats only affect bonus damage, not the base damage listed on cards.
-        Attack stats are always compared against the matching defense:
-        Atk vs Def
-        Sp Atk vs Sp Def
-
-        Key Rules
-        Stats never reduce base damage
-        Maximum bonus from stats is +3 / -3
-        Stats are applied before defense cards reduce damage
-        If damage would be reduced to 0 or less, it instead deals 1 damage, provided the user’s relevant attacking
-        stat (Attack or Special Attack) is at least 2.
-      </section>
-    </>
-  );
-}
-
-function Attacking() {
-  return (
-    <>
-      <img src="/images/attacking.png" alt="attacking" className={`${header} w-[26%]`} />
-
-      <section>
-        Attacking happens during the Attacking Phase of your turn. You are not required to attack.
-        Each Pokémon has an Innate Attack, which requires no AP to use but is very weak. It will always deal 1
-        damage. Tokens can modify it. You may only attack once per turn.
-
-        Typing
-        When attacking, compare the type of your attack move to the type of the opponent’s defense move.
-        Enhanced (type advantage): +2 damage
-        Weakened (type disadvantage): -2 damage
-        Neutral: no change
-        This system is called Typing.
-        Examples:
-        Fire attack vs Grass defense → Enhanced (+2)
-        Fire attack vs Water defense → Weakened (-2)
-        Fire attack vs Electric defense → Neutral
-
-        Attacking Details
-        Attacks require AP, listed on the card
-        Stronger moves typically cost more AP
-        If you don’t have enough AP (or choose not to spend it), you may use your Innate Attack instead
-        Buffs and debuffs are applied before damage is calculated
-        Status effects are applied after damage is dealt
-        You may only use one attack per turn
-
-        Overview
-        Attacking occurs during the Attacking Phase of your turn. You may choose to attack once per turn.
-        Each attack uses either:
-        Attack (Atk) or
-        Special Attack (Sp Atk)
-
-        Attack Steps
-        To perform an attack, resolve the following steps in order:
-        1. Declare Attack
-        Choose one attack move from your active moves
-        Pay the required AP cost
-        2. Opponent Defends
-        The defending player selects one of their defense cards
-        They pay the required AP cost
-        3. Calculate Base Damage
-        Start with the attack’s listed damage
-        4. Apply Typing
-        Enhanced: +2 damage (type advantage)
-        Weakened: -2 damage (type disadvantage)
-        Neutral: no change
-        5. Apply Stat Bonuses
-        Determine which stats are used:
-        Attack moves use Atk vs Def
-        Special Attack moves use Sp Atk vs Sp Def
-        Apply stat thresholds:
-        Add attacker’s bonus
-        Subtract defender’s bonus
-        6. Apply Defense Card
-        Subtract the amount blocked by the defense card
-        7. Final Damage
-        Deal the remaining damage to the defending Pokémon’s HP
-        If damage is 0 or less, deal 1 damage instead
-        8. Resolve Effects
-        Apply any status effects, buffs, or debuffs listed on the move
-      </section>
-    </>
-  );
-}
-
-function Defending() {
-  return (
-    <>
-      <img src="/images/defending.png" alt="defending" className={`${header} w-[26%]`} />
-
-      <section>
-        Defending occurs when your opponent attacks you.
-        You may use one of your active defense cards to reduce incoming damage.
-
-        Defending Rules
-        You may use 1 defense card per attack
-        Defense cards require AP to use
-        You must choose a defense card after the attack is declared
-
-        Strategy Notes
-        When defending, consider:
-        The type of the incoming attack (for Typing advantage)
-        Whether the attack is:
-        Atk → use Def
-        Sp Atk → use Sp Def
-        Choosing the correct defense card can significantly reduce damage.
-
-        Defense Resolution
-        During an attack:
-        1. Choose a defense card
-        2. Spend the required AP
-        3. Apply Typing (handled during attack calculation)
-        4. Subtract the defense card’s block value
-        5. Remaining damage is applied to your HP
-      </section>
+      <TextPanel>
+        <TwoColumns
+          left={
+            <>
+              <p className={bodyTextSup}>How Stats Work</p>
+              <Bullets
+                items={[
+                  "Attack (Atk) increases bonus damage for Attack-type moves",
+                  "Special Attack (Sp Atk) increases bonus damage for Special Attack-type moves",
+                  "Defense (Def) reduces bonus damage from Attack-type moves",
+                  "Special Defense (Sp Def) reduces bonus damage from Special Attack-type moves",
+                  "Stats only affect bonus damage, not the base damage listed on cards",
+                  <>
+                    Attack stats are always compared against the matching defense:
+                    <ul className={list2}>
+                      <li className={bodyText4}>Atk vs Def</li>
+                      <li className={bodyText4}>Sp Atk vs Sp Def</li>
+                    </ul>
+                  </>,
+                ]}
+              />
+            </>
+          }
+          right={
+            <>
+              <p className={bodyTextSup}>Key Rules</p>
+              <Bullets
+                items={[
+                  "Stats never reduce base damage",
+                  "Maximum bonus from stats is +3 / -3",
+                  "Stats are applied before defense cards reduce damage",
+                  "If damage would be reduced to 0 or less, it instead deals 1 damage, provided the user’s relevant attacking stat (Attack or Special Attack) is at least 2",
+                ]}
+              />
+            </>
+          }
+        />
+      </TextPanel>
     </>
   );
 }
@@ -484,124 +490,383 @@ function Defending() {
 function Leveling() {
   return (
     <>
-      <img src="/images/leveling_up.png" alt="leveling up" className={`${header} w-[26%]`} />
+      <img src="/images/levelingUp.png" alt="leveling up" className={header} />
 
-      <section>
-        All Pokémon start at Level 0
-        Max level is 8
-        Spend 10 EP + 10 AP to level up
-        Heal 5 HP (cannot exceed max HP cap) upon a level up
-        Upon level up, levels 1–4 → gain 1 stat point
-        Upon level up, levels 5–8 → gain 2 stat points
-        Total stat points at max level: 12
-        Each stat caps at 6
-        Choose carefully—you cannot max everything
-      </section>
+      <OverviewPanel>
+        Leveling up makes your Pokémon stronger over the course of the battle by healing it and giving you stat points to spend.
+      </OverviewPanel>
+
+      <TextPanel>
+        <TwoColumns
+          left={
+            <>
+              <p className={bodyTextSup}>Levels</p>
+              <Bullets
+                items={[
+                  "All Pokémon start at Level 0",
+                  "Max level is 8",
+                  "Spend 10 EP + 10 AP to level up",
+                  "Heal 5 HP upon a level up (cannot exceed max HP cap)",
+                ]}
+              />
+            </>
+          }
+          right={
+            <>
+              <p className={bodyTextSup}>Stat Points</p>
+              <Bullets
+                items={[
+                  "Levels 1–4 → gain 1 stat point",
+                  "Levels 5–8 → gain 2 stat points",
+                  "Total stat points at max level: 12",
+                  "Each stat caps at 6",
+                  "Choose carefully—you cannot max everything",
+                ]}
+              />
+            </>
+          }
+        />
+      </TextPanel>
+    </>
+  );
+}
+
+function Attacking() {
+  return (
+    <>
+      <img src="/images/attacking.png" alt="attacking" className={header} />
+
+      <TextPanel>
+        <p className={panelHeading}>Overview</p>
+        <p className={`${bodyText4} text-center`}>
+          Attacking happens during the Attacking Phase of your turn. You are not required to attack, and you may only
+          attack once per turn. Each attack uses either Attack (Atk) or Special Attack (Sp Atk).
+        </p>
+        <p className={`${bodyText4} text-center`}>
+          Each Pokémon has an Innate Attack, which requires no AP to use but is very weak. It will always deal 1 damage.
+          Tokens can modify it.
+        </p>
+      </TextPanel>
+
+      <TextPanel>
+        <TwoColumns
+          left={
+            <>
+              <p className={bodyTextSup}>Typing</p>
+              <p className={bodyText4}>
+                When attacking, compare the type of your attack move to the type of the opponent’s defense move:
+              </p>
+              <Bullets
+                items={[
+                  "Enhanced (type advantage): +2 damage",
+                  "Weakened (type disadvantage): -2 damage",
+                  "Neutral: no change",
+                ]}
+              />
+              <p className={bodyTextSup2}>Examples:</p>
+              <Bullets
+                items={[
+                  "Fire attack vs Grass defense → Enhanced (+2)",
+                  "Fire attack vs Water defense → Weakened (-2)",
+                  "Fire attack vs Electric defense → Neutral",
+                ]}
+              />
+            </>
+          }
+          right={
+            <>
+              <p className={bodyTextSup}>Attacking Details</p>
+              <Bullets
+                items={[
+                  "Attacks require AP, listed on the card",
+                  "Stronger moves typically cost more AP",
+                  "If you don’t have enough AP (or choose not to spend it), you may use your Innate Attack instead",
+                  "Buffs and debuffs are applied before damage is calculated",
+                  "Status effects are applied after damage is dealt",
+                  "You may only use one attack per turn",
+                ]}
+              />
+            </>
+          }
+        />
+      </TextPanel>
+
+      <TextPanel>
+        <p className={panelHeading}>Attack Steps</p>
+        <p className={`${bodyText4} text-center`}>To perform an attack, resolve the following steps in order:</p>
+        <TwoColumns
+          left={
+            <Bullets
+              ordered
+              items={[
+                <>Declare Attack<ul className={list2}><li className={bodyText4}>Choose one attack move from your active moves</li><li className={bodyText4}>Pay the required AP cost</li></ul></>,
+                <>Opponent Defends<ul className={list2}><li className={bodyText4}>The defending player selects one of their defense cards</li><li className={bodyText4}>They pay the required AP cost</li></ul></>,
+                <>Calculate Base Damage<ul className={list2}><li className={bodyText4}>Start with the attack’s listed damage</li></ul></>,
+                <>Apply Typing<ul className={list2}><li className={bodyText4}>Enhanced: +2 damage (type advantage)</li><li className={bodyText4}>Weakened: -2 damage (type disadvantage)</li><li className={bodyText4}>Neutral: no change</li></ul></>,
+              ]}
+            />
+          }
+          right={
+            <ol start={5} className={olist}>
+              <li className={bodyText4}>
+                Apply Stat Bonuses
+                <ul className={list2}>
+                  <li className={bodyText4}>Attack moves use Atk vs Def</li>
+                  <li className={bodyText4}>Special Attack moves use Sp Atk vs Sp Def</li>
+                  <li className={bodyText4}>Add attacker’s bonus, subtract defender’s bonus</li>
+                </ul>
+              </li>
+              <li className={bodyText4}>
+                Apply Defense Card
+                <ul className={list2}>
+                  <li className={bodyText4}>Subtract the amount blocked by the defense card</li>
+                </ul>
+              </li>
+              <li className={bodyText4}>
+                Final Damage
+                <ul className={list2}>
+                  <li className={bodyText4}>Deal the remaining damage to the defending Pokémon’s HP</li>
+                  <li className={bodyText4}>If damage is 0 or less, deal 1 damage instead</li>
+                </ul>
+              </li>
+              <li className={bodyText4}>
+                Resolve Effects
+                <ul className={list2}>
+                  <li className={bodyText4}>Apply any status effects, buffs, or debuffs listed on the move</li>
+                </ul>
+              </li>
+            </ol>
+          }
+        />
+      </TextPanel>
+    </>
+  );
+}
+
+function Defending() {
+  return (
+    <>
+      <img src="/images/defending.png" alt="defending" className={header} />
+
+      <TextPanel>
+        <p className={panelHeading}>Overview</p>
+        <p className={`${bodyText4} text-center`}>
+          Defending occurs when your opponent attacks you. You may use one of your active defense cards to reduce
+          incoming damage.
+        </p>
+        <TwoColumns
+          left={
+            <>
+              <p className={bodyTextSup}>Defending Rules</p>
+              <Bullets
+                items={[
+                  "You may use 1 defense card per attack",
+                  "Defense cards require AP to use",
+                  "You must choose a defense card after the attack is declared",
+                ]}
+              />
+            </>
+          }
+          right={
+            <>
+              <p className={bodyTextSup}>Defense Resolution</p>
+              <p className={bodyText4}>During an attack:</p>
+              <Bullets
+                ordered
+                items={[
+                  "Choose a defense card",
+                  "Spend the required AP",
+                  "Apply Typing (handled during attack calculation)",
+                  "Subtract the defense card’s block value",
+                  "Remaining damage is applied to your HP",
+                ]}
+              />
+            </>
+          }
+        />
+      </TextPanel>
+
+      <TextPanel>
+        <p className={panelHeading}>Strategy Notes</p>
+        <p className={bodyText4}>When defending, consider:</p>
+        <Bullets
+          items={[
+            "The type of the incoming attack (for Typing advantage)",
+            <>
+              Whether the attack is:
+              <ul className={list2}>
+                <li className={bodyText4}>Atk → use Def</li>
+                <li className={bodyText4}>Sp Atk → use Sp Def</li>
+              </ul>
+            </>,
+          ]}
+        />
+        <p className={bodyText4}>Choosing the correct defense card can significantly reduce damage.</p>
+      </TextPanel>
     </>
   );
 }
 
 function Tokens() {
+  const tokens = [
+    ["Attack Boost", "Your next attack deals 1 additional damage."],
+    ["Attack Drain", "Your next attack deals 1 less damage."],
+    ["Defense Boost", "Your next defense blocks 1 additional damage."],
+    ["Defense Drain", "Your next defense blocks 1 less damage."],
+    ["EP Boost", "Gain 1 additional EP during your next upkeep."],
+    ["EP Drain", "Gain 1 less EP during your next upkeep."],
+    ["AP Boost", "Gain 1 additional AP during your next upkeep."],
+    ["AP Drain", "Gain 1 less AP during your next upkeep."],
+  ];
+  const boosts = tokens.filter(([name]) => name.includes("Boost"));
+  const drains = tokens.filter(([name]) => name.includes("Drain"));
+  const showTokens = (list) =>
+    list.map(([name, text]) => (
+      <div key={name}>
+        <p className={bodyTextSup2}>{name}</p>
+        <p className={`${bodyText4} mb-4`}>{text} (Then discard)</p>
+      </div>
+    ));
+
   return (
     <>
-      <img src="/images/tokens.png" alt="tokens" className={`${header} w-[18%]`} />
+      <img src="/images/tokens.png" alt="tokens" className={header} />
 
-      <section>
-        Tokens can be obtained through using certain moves when attacking or defending. They are only usable once.
-        Tokens give various different advantages.
+      <TextPanel>
+        <p className={panelHeading}>Overview</p>
+        <p className={`${bodyText4} text-center`}>
+          Tokens can be obtained through using certain moves when attacking or defending. They are only usable once.
+          Tokens give various different advantages.
+        </p>
+      </TextPanel>
 
-        Token List:
-        Attack Boost:
-        Your next attack deals 1 additional damage. (Then discard)
-        Attack Drain:
-        Your next attack deals 1 less damage. (Then discard)
-        Defense Boost:
-        Your next defense blocks 1 additional damage. (Then discard)
-        Defense Drain:
-        Your next defense blocks 1 less damage. (Then discard)
-        EP Boost:
-        Gain 1 additional EP during your next upkeep. (Then discard)
-        EP Drain:
-        Gain 1 less EP during your next upkeep. (Then discard)
-        AP Boost:
-        Gain 1 additional AP during your next upkeep. (Then discard)
-        AP Drain:
-        Gain 1 less AP during your next upkeep. (Then discard)
-      </section>
-    </>
-  );
-}
-
-function Cards() {
-  return (
-    <>
-      <img src="/images/all_cards.png" alt="All Cards" className={`${header} w-[23%]`} />
-
-      <hr className={smallHr} />
-
-      <section>
-        {/* Normal Attack Cards */}
-        <img src="/images/Pokemon_Words/attack_cards.png" alt="Attack Cards" className={`${header} w-1/5`} />
-        <hr className={smallHr} />
-        <CardRow cards={[["tackle", "Tackle"], ["quick_attack", "Quick Attack"], ["scratch", "Scratch"]]} />
-        <CardRow cards={[["take_down", "Take Down"], ["headbutt", "Headbutt"]]} />
-
-        {/* Normal Special Attack Cards */}
-        <hr className={smallHr} />
-        <img src="/images/Pokemon_Words/special_attack_cards.png" alt="Special Attack Cards" className={`${header} w-1/4`} />
-        <hr className={smallHr} />
-        <CardRow cards={[["swift", "Swift"], ["hyper_beam", "Hyper Beam"], ["spit_up", "Spit Up"]]} />
-        <CardRow cards={[["sonic_boom", "Sonic Boom"], ["round", "Round"]]} />
-
-        {/* Normal Defense Cards */}
-        <hr className={smallHr} />
-        <img src="/images/Pokemon_Words/defense_cards.png" alt="Defense Cards" className={`${header} w-1/5`} />
-        <hr className={smallHr} />
-        <CardRow cards={[["growl", "Growl"], ["leer", "Leer"], ["defense_curl", "Defense Curl"]]} />
-        <CardRow cards={[["growth", "Growth"], ["smokescreen", "Smokescreen"]]} />
-
-        {/* Normal Special Defense Cards */}
-        <hr className={smallHr} />
-        <img src="/images/Pokemon_Words/special_defense_cards.png" alt="Special Defense Cards" className={`${header} w-[30%]`} />
-        <hr className={smallHr} />
-        <CardRow cards={[["scary_face", "Scary Face"], ["double_team", "Double Team"], ["copycat", "Copycat"]]} />
-        {/* The original HTML had two empty card slots here with no image file yet. Add them as CardRow entries when ready. */}
-      </section>
+      <TextPanel>
+        <p className={panelHeading}>Token List</p>
+        <TwoColumns left={showTokens(boosts)} right={showTokens(drains)} />
+      </TextPanel>
     </>
   );
 }
 
 function StatusEffects() {
+  const effects = [
+    ["Bleed", "While Bleeding, take 1 damage during your upkeep phase. If already Bleeding, take 1 additional damage (stacks up to 3)."],
+    ["Burn", "While Burned, take 1 damage during your upkeep phase. Target cannot use bonuses from Stats."],
+    ["Paralysis", "While Paralyzed, you must spend 1 additional AP to use attack and defense moves."],
+    ["Frozen", "While Frozen, you do not get any effects from Boost Tokens and gain 1 less EP."],
+    ["Poison", "While Poisoned, take 1 damage during your upkeep phase. You cannot gain HP."],
+    ["Confusion", "While Confused, you cannot use the same move twice in a row."],
+    ["Sleep", "While Asleep, your attacks cannot benefit from Typing."],
+  ];
+  const showEffects = (list) =>
+    list.map(([name, text]) => (
+      <div key={name}>
+        <p className={bodyTextSup2}>{name}</p>
+        <p className={`${bodyText4} mb-4`}>{text}</p>
+      </div>
+    ));
+
   return (
     <>
-      <img src="/images/status_effects.png" alt="status effects" className={`${header} w-[37%]`} />
+      <img src="/images/statusEffects.png" alt="status effects" className={header} />
 
-      <section>
-        Status effects are persistent conditions applied after damage is dealt. They resolve during the upkeep phase
-        and can be applied by moves or abilities. Status effects remain active until removed by a move or item.
+      <TextPanel>
+        <p className={panelHeading}>Overview</p>
+        <p className={`${bodyText4} text-center`}>
+          Status effects are persistent conditions applied after damage is dealt. They resolve during the upkeep phase
+          and can be applied by moves or abilities. Status effects remain active until removed by a move or item.
+        </p>
+      </TextPanel>
 
-        Bleed:
-        While Bleeding, take 1 damage during your upkeep phase. If already Bleeding, take 1 additional damage
-        (stacks up to 3)
-        Burn:
-        While Burned, take 1 damage during your upkeep phase. Target cannot use bonuses from Stats.
-        Paralysis:
-        While Paralyzed, you must spend 1 additional AP to use attack and defense moves.
-        Frozen:
-        While Frozen, you do not get any effects from Boost Tokens and gain 1 less EP.
-        Poison:
-        While Poisoned, take 1 damage during your upkeep phase. You cannot gain HP.
-        Confusion:
-        While Confused, you cannot use the same move twice in a row.
-        Sleep:
-        While Asleep, your attacks cannot benefit from Typing.
-      </section>
+      <TextPanel>
+        <TwoColumns left={showEffects(effects.slice(0, 4))} right={showEffects(effects.slice(4))} />
+      </TextPanel>
     </>
   );
 }
 
 function Glossary() {
-  return <img src="/images/glossary.png" alt="glossary" className={`${header} w-[23%]`} />;
+  return (
+    <>
+      <img src="/images/glossary.png" alt="glossary" className={header} />
+
+      <TextPanel>
+        <TwoColumns
+          left={
+            <>
+              <p className={bodyTextSup2}>Refining</p>
+              <p className={`${bodyText4} mb-4`}>Look at the top 3 cards of your deck, keep 1, place the others on the bottom.</p>
+
+              <p className={bodyTextSup2}>Passive Ability</p>
+              <p className={`${bodyText4} mb-4`}>A permanent ability on your Pokémon mat that is always active.</p>
+
+              <p className={bodyTextSup2}>Typing</p>
+              <p className={bodyText4}>The interaction between attack and defense types:</p>
+              <Bullets items={["Enhanced (+2)", "Weakened (-2)", "Neutral"]} />
+            </>
+          }
+          right={
+            <>
+              <p className={bodyTextSup2}>Stats</p>
+              <p className={bodyText4}>Stats enhance or reduce bonus damage only using threshold values.</p>
+              <Bullets items={["Atk ↔ Def", "Sp Atk ↔ Sp Def"]} />
+
+              <p className={bodyTextSup2}>Currencies</p>
+              <Bullets
+                items={[
+                  "EP (Energy Points): Used for actions and setup",
+                  "AP (Ability Points): Used for attacks and defenses",
+                  "HP (Hit Points): Your health",
+                ]}
+              />
+
+              <p className={bodyTextSup2}>Tokens</p>
+              <p className={`${bodyText4} mb-4`}>Tokens are one time use effects that are applied during your upkeep phase.</p>
+            </>
+          }
+        />
+      </TextPanel>
+    </>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Combined tabs: each one shows two of the old sections, one after the other.
+// ---------------------------------------------------------------------------
+function StartingTheGame() {
+  return (
+    <>
+      <Mechanics />
+      <Values />
+    </>
+  );
+}
+
+function CardsAndMats() {
+  return (
+    <>
+      <Decks />
+      <Mats />
+    </>
+  );
+}
+
+function StatsAndLeveling() {
+  return (
+    <>
+      <Stats />
+      <Leveling />
+    </>
+  );
+}
+
+function AttackingAndDefending() {
+  return (
+    <>
+      <Attacking />
+      <Defending />
+    </>
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -610,18 +875,13 @@ function Glossary() {
 // ---------------------------------------------------------------------------
 export const tabs = [
   { path: "overview", label: "Game Overview", element: <Overview /> },
-  { path: "mechanics", label: "Core Mechanics", element: <Mechanics /> },
-  { path: "values", label: "Starting Values", element: <Values /> },
-  { path: "decks", label: "Decks and Cards", element: <Decks /> },
+  { path: "starting", label: "Starting the Game", element: <StartingTheGame /> },
+  { path: "cards-and-mats", label: "Cards and Mats", element: <CardsAndMats /> },
   { path: "ep", label: "Energy and Ability Points", element: <EnergyPoints /> },
   { path: "turns", label: "Turn Structure", element: <Turns /> },
-  { path: "mats", label: "Pokémon Mats", element: <Mats /> },
-  { path: "stats", label: "Stats", element: <Stats /> },
-  { path: "attacking", label: "Attacking", element: <Attacking /> },
-  { path: "defending", label: "Defending", element: <Defending /> },
-  { path: "leveling", label: "Leveling", element: <Leveling /> },
+  { path: "stats", label: "Stats and Leveling", element: <StatsAndLeveling /> },
+  { path: "combat", label: "Attacking and Defending", element: <AttackingAndDefending /> },
   { path: "tokens", label: "Tokens", element: <Tokens /> },
-  { path: "cards", label: "Cards", element: <Cards /> },
   { path: "status", label: "Status Effects", element: <StatusEffects /> },
   { path: "glossary", label: "Glossary", element: <Glossary /> },
 ];
