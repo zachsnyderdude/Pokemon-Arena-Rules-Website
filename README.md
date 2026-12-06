@@ -10,7 +10,7 @@ This is the link to this repo's website (the rules of Pokemon Arena!):
 
 This is my current build/website for the actual game itself:
 
-- [Pokemon Arena! Game](https://pokemon-arena-fen0.onrender.com/)
+- [Pokemon Arena! Game](https://pokemon-arena-game.onrender.com/)
 
 My repo for my actual web game is currently set to private. If you would like access to the repo, please contact me. My contact info is in my bio.
 
