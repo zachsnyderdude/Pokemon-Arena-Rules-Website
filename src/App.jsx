@@ -9,7 +9,7 @@ const relatedLinks = [
   ["Pokemon Database", "Pokemon Info", "https://pokemondb.net/"],
   ["The Official Pokemon Website", "Everything Pokemon", "https://www.pokemon.com/"],
   ["Pokemon Center", "The Pokemon Store", "https://www.pokemoncenter.com/"],
-  ["Play Pokemon Arena!", "How About Pokemon Arena!...?", "https://pokemon-arena-k721.onrender.com/"],
+  ["Play Pokemon Arena!", "How About Pokemon Arena!...?", "https://pokemon-arena-game.onrender.com/"],
   ["Pokeos", "TCG Info", "https://www.pokeos.com/"],
 ];
 
