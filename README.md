@@ -20,3 +20,4 @@ I made this game with my own two hands. Cut out pieces and cards on stock board 
 
 
 - [Project Demo Link](https://youtu.be/f4iPu8ilAfI)
+- [Project Walkthrough Link](https://youtu.be/haluAoS3tKM)
